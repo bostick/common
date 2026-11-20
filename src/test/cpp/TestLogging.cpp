@@ -29,15 +29,15 @@ protected:
     static void SetUpTestSuite() {
 
     }
-    
+
     static void TearDownTestSuite() {
         
     }
-    
+
     void SetUp() override {
         
     }
-    
+
     void TearDown() override {
 
     }
@@ -55,7 +55,6 @@ TEST_F(LoggingTest, limited) {
     for (size_t i = 0; i < 100; i++) {
         LOGW_limited("test %zu", i);
     }
-
 }
 
 
