@@ -93,7 +93,7 @@ const jsize JSIZE_MAX = std::numeric_limits<jsize>::max();
             ABORT("Aborting on pending exception. On Android, check \"System.err\" tag in Logcat for description of exception."); \
         } \
         if (checkExceptionAndNegativeLocal < 0) { \
-            ABORT("Code \"%s\" returned negative value %d", #code, checkExceptionAndNegativeLocal); \
+            ABORT("Code \"%s\" returned %d", #code, checkExceptionAndNegativeLocal); \
         } \
     } while (false)
 
