@@ -193,13 +193,13 @@ void setupCommonJniCache(JavaVM *jvm) { // NOLINT(*readability-function-size)
             { "uptimeMillisNative", "()J", reinterpret_cast<void *>(uptimeMillisNative) },
     };
 
-    ABORT_ON_EXCEPTION_OR_NEGATIVE(env->RegisterNatives(Clock_class, Clock_methods, sizeof(Clock_methods)/sizeof(JNINativeMethod)));
+    ABORT_ON_EXCEPTION_OR_NEGATIVE_INT(env->RegisterNatives(Clock_class, Clock_methods, sizeof(Clock_methods)/sizeof(JNINativeMethod)));
 
     JNINativeMethod UnusualMessage_methods[] = {
             { "captureUnusualMessageNative", "(Ljava/lang/String;)V", reinterpret_cast<void *>(captureUnusualMessageNative) },
     };
 
-    ABORT_ON_EXCEPTION_OR_NEGATIVE(env->RegisterNatives(UnusualMessage_class, UnusualMessage_methods, sizeof(UnusualMessage_methods)/sizeof(JNINativeMethod)));
+    ABORT_ON_EXCEPTION_OR_NEGATIVE_INT(env->RegisterNatives(UnusualMessage_class, UnusualMessage_methods, sizeof(UnusualMessage_methods)/sizeof(JNINativeMethod)));
 }
 
 void teardownCommonJniCache(JavaVM *jvm) {

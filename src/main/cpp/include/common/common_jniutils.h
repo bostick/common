@@ -83,7 +83,7 @@ const jsize JSIZE_MAX = std::numeric_limits<jsize>::max();
         } \
     } while (false)
 
-#define ABORT_ON_EXCEPTION_OR_NEGATIVE(code) \
+#define ABORT_ON_EXCEPTION_OR_NEGATIVE_INT(code) \
     do { \
         ASSERT(env != nullptr); \
         int checkExceptionAndNegativeLocal = (code); \
