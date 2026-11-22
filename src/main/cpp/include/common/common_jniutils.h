@@ -114,19 +114,19 @@ const jsize JSIZE_MAX = std::numeric_limits<jsize>::max();
     do { \
         jclass setClassLocal = env->FindClass(classNameString); \
         ABORT_ON_EXCEPTION_OR_NULL(setClassLocal); \
+        ScopedLocalRef x117{ env, setClassLocal }; /* vaguely hygienic name based on line number */ \
         (classVar) = reinterpret_cast<jclass>(env->NewGlobalRef(setClassLocal)); \
         ABORT_ON_EXCEPTION_OR_NULL(classVar); \
-        env->DeleteLocalRef(setClassLocal); \
     } while (false)
 
 #define INSERTINTOMAP(map, e, code) \
     do { \
         jobject insertIntoMapLocal = (code); \
         ABORT_ON_EXCEPTION_OR_NULL(insertIntoMapLocal); \
+        ScopedLocalRef x126{ env, insertIntoMapLocal }; /* vaguely hygienic name based on line number */ \
         jobject objectVar = env->NewGlobalRef(insertIntoMapLocal); \
         ABORT_ON_EXCEPTION_OR_NULL(objectVar); \
         (map)[e] = objectVar; \
-        env->DeleteLocalRef(insertIntoMapLocal); \
     } while (false)
 
 
@@ -159,6 +159,7 @@ jobjectArray newArrayObject(JNIEnv *env, const T *buffer, size_t count, jclass c
     auto jCount = static_cast<jsize>(count);
 
     jobjectArray arrayObj = env->NewObjectArray(jCount, clazz, nullptr);
+
     if (env->ExceptionCheck() == JNI_TRUE) {
         env->ExceptionDescribe();
         return nullptr;
@@ -168,9 +169,14 @@ jobjectArray newArrayObject(JNIEnv *env, const T *buffer, size_t count, jclass c
         return nullptr;
     }
 
+    //
+    // arrayObj is explicitly NOT scoped, arrayObj is returned and the caller must manage arrayObj
+    //
+
     for (jsize i = 0; i < jCount; i++) {
 
         jobject obj = F(env, buffer[i]);
+
         if (env->ExceptionCheck() == JNI_TRUE) {
             env->ExceptionDescribe();
             return nullptr;
@@ -180,12 +186,26 @@ jobjectArray newArrayObject(JNIEnv *env, const T *buffer, size_t count, jclass c
             return nullptr;
         }
 
+        //
+        // explicitly NOT doing ScopedLocalRef x{ env, obj };
+        // (ScopedLocalRef is not declared yet)
+        //
+        //
+
         env->SetObjectArrayElement(arrayObj, i, obj);
+
         if (env->ExceptionCheck() == JNI_TRUE) {
             env->ExceptionDescribe();
+            //
+            // see "Why env->DeleteLocalRef and ScopedLocalRef everywhere?"
+            //
+            env->DeleteLocalRef(obj);
             return nullptr;
         }
 
+        //
+        // see "Why env->DeleteLocalRef and ScopedLocalRef everywhere?"
+        //
         env->DeleteLocalRef(obj);
     }
 
