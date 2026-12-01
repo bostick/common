@@ -27,7 +27,7 @@
 
 const char *GLErrorName(GLenum e) {
 
-    switch(e) {
+    switch (e) {
         case GL_INVALID_ENUM: return "GL_INVALID_ENUM";
         case GL_INVALID_VALUE: return "GL_INVALID_VALUE";
         case GL_INVALID_OPERATION: return "GL_INVALID_OPERATION";
