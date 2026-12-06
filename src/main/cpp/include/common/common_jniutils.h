@@ -26,7 +26,7 @@
 #include <cstddef> // for size_t
 
 
-const jsize JSIZE_MAX = std::numeric_limits<jsize>::max();
+constexpr jsize JSIZE_MAX = std::numeric_limits<jsize>::max();
 
 
 //
